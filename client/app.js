@@ -308,11 +308,14 @@ function renderList(listId, names, type) { // betersem lesta (users aw groups)
     const li = document.createElement("li"); // ne3mel saf
     const key = type + ":" + name; // el key bta3 el chat
     if (key === currentKey()) li.className = "active"; // law maftoo7 nelawen
-    const dot = document.createElement("span"); // no2tet el online
-    dot.className = type === "direct" && onlineUsers.includes(name) ? "dot on" : "dot"; // akhdar law online
+    const avatar = document.createElement("span"); // dayra soghayara feha awel 7arf men el esm
+    avatar.className = "avatar" + (type === "group" ? " group" : ""); // lon mokhtalef lel groups
+    avatar.textContent = type === "group" ? "#" : name.charAt(0).toUpperCase(); // "#" lel group, awel 7arf lel user
+    if (type === "direct" && onlineUsers.includes(name)) avatar.classList.add("on"); // law online ne7ot no2ta khadra 3al avatar
     const label = document.createElement("span"); // el esm
+    label.className = "name"; // class el esm
     label.textContent = name; // textContent 3ashan el esm mayet3amalsh ka HTML
-    li.append(dot, label); // nezawedhom
+    li.append(avatar, label); // nezawedhom
     if (unread[key]) { const b = document.createElement("span"); b.className = "badge"; b.textContent = unread[key]; li.append(b); } // 3adad el gedeed law fe
     li.addEventListener("click", () => openChat(type, name)); // lama ndoos nefta7 el chat
     ul.append(li); // nezawed el saf
@@ -368,11 +371,13 @@ function showNote(text) { // tanbeeh soghayar ta7t el messages
 } // nehayet showNote
 
 // ================= 11) dark mode =================
-if (localStorage.getItem("dark") === "1") document.body.classList.add("dark"); // law kan dark mode adeem nerga3o
-$("dark-btn").addEventListener("click", () => { // zorar el dark mode
-  document.body.classList.toggle("dark"); // nefta7/ne2fel el dark
-  localStorage.setItem("dark", document.body.classList.contains("dark") ? "1" : "0"); // nsayev el ekhtyar
-}); // nehayet dark mode
+function applyTheme(dark) { // tefta7 aw te2fel el dark mode
+  document.body.classList.toggle("dark", dark); // ne7ot aw nsheel class dark mn el body
+  document.querySelectorAll(".theme-btn").forEach((b) => { b.textContent = dark ? "\u2600" : "\u263E"; }); // el icon: shams fel dark, amar fel light
+  localStorage.setItem("dark", dark ? "1" : "0"); // nsayev el ekhtyar 3ashan yefdal ba3d el refresh
+} // nehayet applyTheme
+applyTheme(localStorage.getItem("dark") === "1"); // awel ma el page tefta7 nerga3 el ekhtyar el adeem
+document.querySelectorAll(".theme-btn").forEach((b) => b.addEventListener("click", () => applyTheme(!document.body.classList.contains("dark")))); // el zorareen (login w header) by2lebo el mode
 
 // ================= 12) airplane mode / reconnect =================
 window.addEventListener("online", () => { // el browser by2olly el net rege3 (2afalna airplane mode)
