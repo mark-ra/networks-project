@@ -20,7 +20,6 @@ let users = []; // lestet el users
 let groups = []; // lestet el groups
 let onlineUsers = []; // lestet el users el online
 let activeChat = null; // el chat el maftoo7 delwa2ty {type, target}
-const unread = {}; // 3adad el messages el gedeeda fe kol chat
 let onlineCountOverride = null; // 3adad el online law el server ba3ato ka rakam (count)
 
 const $ = (id) => document.getElementById(id); // shortcut 3ashan nogeb element bel id bta3o
@@ -103,7 +102,6 @@ function handleMessage(m) { // ay message gaya men ay protocol btegy hena
   if (!chats[key]) chats[key] = []; // law el chat da gedeed ne3melo array
   chats[key].push(m); // ne7ot el message fel chat bta3ha
   chats[key].sort((a, b) => a.id - b.id); // nertebhom bel id 3ashan el tarteeb yeb2a sa7
-  if (key !== currentKey()) unread[key] = (unread[key] || 0) + 1; // law el chat mesh maftoo7 nezawed 3adad el gedeed
   if (m.chat_type === "group" && !groups.some((g) => nameOf(g) === m.target)) loadGroups(); // law group gedeed mane3rfhoosh n7ammel el groups tany
   render(); // ne3mel update lel shasha
 } // nehayet handleMessage
@@ -277,7 +275,6 @@ function currentKey() { // el key bta3 el chat el maftoo7
 
 function openChat(type, target) { // nefta7 chat
   activeChat = { type: type, target: target }; // nesagel el chat el maftoo7
-  unread[currentKey()] = 0; // nesfar el gedeed
   $("chat-title").textContent = type === "group" ? "# " + target : target; // nekteb esm el chat fo2
   $("send-form").classList.remove("hidden"); // nwarry makan el kteba
   $("empty-hint").classList.add("hidden"); // nkhaby el kalam el fady
@@ -308,15 +305,10 @@ function renderList(listId, names, type) { // betersem lesta (users aw groups)
     const li = document.createElement("li"); // ne3mel saf
     const key = type + ":" + name; // el key bta3 el chat
     if (key === currentKey()) li.className = "active"; // law maftoo7 nelawen
-    const avatar = document.createElement("span"); // dayra soghayara feha awel 7arf men el esm
-    avatar.className = "avatar" + (type === "group" ? " group" : ""); // lon mokhtalef lel groups
-    avatar.textContent = type === "group" ? "#" : name.charAt(0).toUpperCase(); // "#" lel group, awel 7arf lel user
-    if (type === "direct" && onlineUsers.includes(name)) avatar.classList.add("on"); // law online ne7ot no2ta khadra 3al avatar
     const label = document.createElement("span"); // el esm
-    label.className = "name"; // class el esm
     label.textContent = name; // textContent 3ashan el esm mayet3amalsh ka HTML
-    li.append(avatar, label); // nezawedhom
-    if (unread[key]) { const b = document.createElement("span"); b.className = "badge"; b.textContent = unread[key]; li.append(b); } // 3adad el gedeed law fe
+    if (type === "direct" && onlineUsers.includes(name)) label.className = "online"; // law el user online el esm yetla3 akhdar
+    li.append(label); // nezawed el esm lel saf
     li.addEventListener("click", () => openChat(type, name)); // lama ndoos nefta7 el chat
     ul.append(li); // nezawed el saf
   }); // nehayet el loop
@@ -370,16 +362,7 @@ function showNote(text) { // tanbeeh soghayar ta7t el messages
   $("send-note").textContent = text; // nekteb el tanbeeh
 } // nehayet showNote
 
-// ================= 11) dark mode =================
-function applyTheme(dark) { // tefta7 aw te2fel el dark mode
-  document.body.classList.toggle("dark", dark); // ne7ot aw nsheel class dark mn el body
-  document.querySelectorAll(".theme-btn").forEach((b) => { b.textContent = dark ? "\u2600" : "\u263E"; }); // el icon: shams fel dark, amar fel light
-  localStorage.setItem("dark", dark ? "1" : "0"); // nsayev el ekhtyar 3ashan yefdal ba3d el refresh
-} // nehayet applyTheme
-applyTheme(localStorage.getItem("dark") === "1"); // awel ma el page tefta7 nerga3 el ekhtyar el adeem
-document.querySelectorAll(".theme-btn").forEach((b) => b.addEventListener("click", () => applyTheme(!document.body.classList.contains("dark")))); // el zorareen (login w header) by2lebo el mode
-
-// ================= 12) airplane mode / reconnect =================
+// ================= 11) airplane mode / reconnect =================
 window.addEventListener("online", () => { // el browser by2olly el net rege3 (2afalna airplane mode)
   if (!token) return; // law mesh 3amel login mafeesh 7aga
   if (mode === "ws") connectWebSocket(); // WebSocket: nefta7 connection gedeed 3la tool (msh nestanna)
@@ -390,7 +373,7 @@ document.addEventListener("visibilitychange", () => { // lama nerga3 lel app men
   if (document.visibilityState === "visible" && token && !isConnected()) startConnection(); // law el connection we2e3 ne3melo tany
 }); // nehayet visibilitychange
 
-// ================= 13) el bedaya =================
+// ================= 12) el bedaya =================
 function startChat() { // nefta7 shashet el chat
   $("auth-screen").classList.add("hidden"); // nkhaby el login
   $("chat-screen").classList.remove("hidden"); // nwarry el chat

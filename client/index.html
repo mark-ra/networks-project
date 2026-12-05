@@ -10,18 +10,12 @@
 
   <!-- ===== shashet el login w el register ===== -->
   <section id="auth-screen" class="screen"> <!-- el shasha elly feha login/register -->
-    <button type="button" class="icon theme-btn floating" title="Dark mode">&#9790;</button> <!-- zorar el dark mode fe rokn shashet el login -->
     <form id="auth-form" class="card"> <!-- el form bta3 el login -->
-      <div class="logo">&#128172;</div> <!-- logo soghayar (icon chat) fo2 el esm -->
       <h1>Networks Project</h1> <!-- esm el app -->
-      <p class="subtitle">Real-time messaging over your local network</p> <!-- gomla soghayara ta7t el esm -->
-      <label for="username">Username</label> <!-- kelmet Username fo2 el input -->
-      <input id="username" placeholder="e.g. mark" autocomplete="username" autocapitalize="none" required> <!-- hena el user byekteb esmo -->
-      <label for="password">Password</label> <!-- kelmet Password fo2 el input -->
-      <input id="password" type="password" placeholder="At least 6 characters" autocomplete="current-password" required> <!-- hena el user byekteb el password -->
+      <input id="username" placeholder="Username" autocomplete="username" autocapitalize="none" required> <!-- hena el user byekteb esmo -->
+      <input id="password" type="password" placeholder="Password" autocomplete="current-password" required> <!-- hena el user byekteb el password -->
       <button type="submit" id="login-btn" class="primary">Log in</button> <!-- zorar el login (by3mel submit lel form) -->
-      <div class="divider"><span>or</span></div> <!-- khat fasel feh kelmet "or" -->
-      <button type="button" id="register-btn" class="secondary">Create an account</button> <!-- zorar el register (type=button 3ashan mayb3atsh el form lewa7do) -->
+      <button type="button" id="register-btn">Register</button> <!-- zorar el register (type=button 3ashan mayb3atsh el form lewa7do) -->
       <p id="auth-error" class="error"></p> <!-- hena bnektb el error law fe moshkela -->
     </form> <!-- nehayet el form -->
   </section> <!-- nehayet shashet el login -->
@@ -38,7 +32,6 @@
         <option value="ws">WebSocket</option> <!-- ekhtyar WebSocket mode -->
         <option value="http">HTTP Polling</option> <!-- ekhtyar HTTP polling mode -->
       </select> <!-- nehayet el toggle -->
-      <button type="button" class="icon theme-btn" title="Dark mode">&#9790;</button> <!-- zorar el dark mode fel header -->
       <button id="logout-btn" class="icon" title="Logout">&#x23FB;</button> <!-- zorar el logout -->
     </header> <!-- nehayet el shareet elly fo2 -->
 
