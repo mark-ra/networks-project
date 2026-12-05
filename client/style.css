@@ -1,91 +1,124 @@
 /* ===== el alwan (light mode) ===== */
-:root { /* hena bn3araf el alwan fe makan wa7ed 3ashan nghayarha besohola */
-  --bg: #f2f4f7; /* lon el khalfeya */
-  --panel: #ffffff; /* lon el sidebar w el header */
-  --text: #1c2430; /* lon el kalam */
-  --muted: #6b7785; /* lon el kalam el reveya3 (el wa2t masalan) */
-  --border: #dde3ea; /* lon el borders */
-  --mine: #d9e8ff; /* lon el messages elly ana ba3atha */
-  --theirs: #ffffff; /* lon el messages elly gayaly */
-  --primary: #1f6feb; /* el lon el asasy lel zorayer */
+:root { /* hena bn3araf kol el alwan fe makan wa7ed 3ashan nghayarha besohola */
+  --bg: #eef1f8; /* lon el khalfeya */
+  --bg-accent: linear-gradient(135deg, #e0e7ff 0%, #f5f3ff 50%, #ecfeff 100%); /* khalfeya gradient le shashet el login */
+  --panel: #ffffff; /* lon el sidebar w el header w el card */
+  --text: #111827; /* lon el kalam */
+  --muted: #6b7280; /* lon el kalam el reveya3 (el wa2t masalan) */
+  --border: #e5e7eb; /* lon el borders */
+  --hover: #f3f4f6; /* lon lama el mouse ye3ady 3ala 7aga */
+  --primary: #4f46e5; /* el lon el asasy (indigo) */
+  --primary-dark: #4338ca; /* nafs el lon bas ghame2 shwaya lel hover */
+  --mine: #4f46e5; /* khalfeyet el messages elly ana ba3atha */
+  --mine-text: #ffffff; /* lon kalam messages-y */
+  --theirs: #ffffff; /* khalfeyet el messages elly gayaly */
+  --chat-bg: #f6f7fb; /* khalfeyet makan el chat */
+  --shadow: 0 10px 30px rgba(17, 24, 39, 0.08); /* dell na3em lel card */
+  --green: #22c55e; /* lon online */
+  --red: #ef4444; /* lon offline w el errors */
 } /* nehayet alwan el light mode */
 
 /* ===== el alwan (dark mode) ===== */
 body.dark { /* lama el body yakhod class dark el alwan dy btetghayar */
-  --bg: #0f141a; /* khalfeya gham2a */
-  --panel: #18202a; /* panel ghame2 */
-  --text: #e6edf3; /* kalam fate7 */
-  --muted: #8b96a3; /* kalam reveya3 fate7 */
-  --border: #2a3441; /* border ghame2 */
-  --mine: #1f3b63; /* messages-y fel dark */
-  --theirs: #222c38; /* messages el nas fel dark */
+  --bg: #0b0f19; /* khalfeya gham2a */
+  --bg-accent: linear-gradient(135deg, #0b0f19 0%, #1e1b4b 60%, #0b0f19 100%); /* gradient ghame2 lel login */
+  --panel: #111827; /* panel ghame2 */
+  --text: #f3f4f6; /* kalam fate7 */
+  --muted: #9ca3af; /* kalam reveya3 fate7 */
+  --border: #1f2937; /* border ghame2 */
+  --hover: #1f2937; /* hover ghame2 */
+  --theirs: #1f2937; /* messages el nas fel dark */
+  --chat-bg: #0b0f19; /* khalfeyet el chat fel dark */
+  --shadow: 0 10px 30px rgba(0, 0, 0, 0.4); /* dell aghma2 */
 } /* nehayet alwan el dark mode */
 
 * { box-sizing: border-box; } /* el padding yeb2a gowa el 3ard msh zyada 3aleh */
 html, body { margin: 0; height: 100%; } /* nsheel el margin w el page takhod el tool kolo */
-body { font-family: system-ui, sans-serif; font-size: 16px; background: var(--bg); color: var(--text); } /* font 16px 3ashan el iPhone mayzoomsh lama nedoos 3al input */
+body { font-family: "Segoe UI", system-ui, -apple-system, Roboto, sans-serif; font-size: 16px; background: var(--bg); color: var(--text); transition: background 0.2s, color 0.2s; } /* font 16px 3ashan el iPhone mayzoomsh, w transition 3ashan el dark mode yeghayar bena3ooma */
 .hidden { display: none !important; } /* ay 7aga 3aleha hidden tekhtefy */
-.muted { color: var(--muted); font-size: 0.85rem; padding: 0 12px; } /* kalam soghayar reveya3 */
+.muted { color: var(--muted); font-size: 0.85rem; padding: 0 16px; } /* kalam soghayar reveya3 */
 .center { text-align: center; margin: auto; } /* ykon fel nos */
-.error { color: #e5484d; min-height: 1.2em; } /* lon a7mar lel errors */
-.note { color: #e5484d; font-size: 0.8rem; margin: 0 8px; } /* tanbeeh soghayar ta7t el messages */
+.error { color: var(--red); min-height: 1.2em; margin: 4px 0 0; font-size: 0.9rem; text-align: center; } /* lon a7mar lel errors */
+.note { color: var(--red); font-size: 0.8rem; margin: 0 12px; } /* tanbeeh soghayar ta7t el messages */
 
 button, input, select, textarea { font: inherit; color: inherit; } /* el zorayer w el inputs yakhdo nafs el font */
-button { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 8px 12px; cursor: pointer; } /* shakl el zorayer el 3ady */
-button.primary { background: var(--primary); color: #fff; border-color: var(--primary); } /* el zorar el asasy azra2 */
-button.small { padding: 2px 8px; font-size: 0.8rem; } /* zorar soghayar */
-button.icon { border: none; background: none; font-size: 1.2rem; padding: 4px 6px; } /* zorayer el icons men gher border */
-input, textarea, select { background: var(--panel); border: 1px solid var(--border); border-radius: 8px; padding: 8px; } /* shakl el inputs */
+button { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 10px 14px; cursor: pointer; transition: background 0.15s, transform 0.05s; } /* shakl el zorayer el 3ady */
+button:hover { background: var(--hover); } /* lon lama el mouse ye3ady */
+button:active { transform: scale(0.98); } /* el zorar yesghar shwaya lama ndoos 3aleh */
+button.primary { background: var(--primary); color: #fff; border-color: var(--primary); font-weight: 600; } /* el zorar el asasy */
+button.primary:hover { background: var(--primary-dark); } /* aghma2 shwaya fel hover */
+button.secondary { background: transparent; color: var(--primary); border-color: var(--primary); font-weight: 600; } /* zorar tany shafaf b border bas */
+button.small { padding: 3px 10px; font-size: 0.8rem; border-radius: 999px; } /* zorar soghayar medawar */
+button.icon { border: none; background: none; font-size: 1.25rem; padding: 6px 8px; border-radius: 50%; } /* zorayer el icons men gher border */
+button.icon:hover { background: var(--hover); } /* dayra khafeefa lama el mouse ye3ady */
+input, textarea, select { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 11px 12px; outline: none; transition: border-color 0.15s, box-shadow 0.15s; } /* shakl el inputs */
+input:focus, textarea:focus, select:focus { border-color: var(--primary); box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.18); } /* lama nedoos 3al input yenawar b lon el app */
 
 /* ===== 100dvh: el keyboard mayghatteesh 3al input ===== */
 .screen { height: 100vh; height: 100dvh; display: flex; flex-direction: column; } /* dvh = tool el shasha el 7a2y2y ba3d ma el keyboard yeftah (100vh backup lel browsers el adeema) */
 
 /* ===== shashet el login ===== */
-#auth-screen { align-items: center; justify-content: center; padding: 16px; } /* el card fel nos */
-.card { background: var(--panel); padding: 24px; border-radius: 12px; width: 100%; max-width: 340px; display: flex; flex-direction: column; gap: 10px; } /* shakl el card */
-.card h1 { text-align: center; font-size: 1.4rem; margin: 0 0 8px; } /* 3enwan el app fel nos */
+#auth-screen { align-items: center; justify-content: center; padding: 16px; background: var(--bg-accent); position: relative; } /* el card fel nos w khalfeya gradient */
+.theme-btn.floating { position: absolute; top: 16px; right: 16px; background: var(--panel); box-shadow: var(--shadow); } /* zorar el dark mode fel rokn fo2 3al yemeen */
+.card { background: var(--panel); padding: 32px 28px; border-radius: 20px; width: 100%; max-width: 380px; display: flex; flex-direction: column; gap: 8px; box-shadow: var(--shadow); } /* shakl el card */
+.logo { width: 56px; height: 56px; margin: 0 auto 4px; border-radius: 16px; background: linear-gradient(135deg, #6366f1, #06b6d4); display: grid; place-items: center; font-size: 28px; } /* el logo: morab3 gradient w icon fel nos */
+.card h1 { text-align: center; font-size: 1.5rem; margin: 0; } /* esm el app */
+.subtitle { text-align: center; color: var(--muted); font-size: 0.9rem; margin: 0 0 12px; } /* el gomla el soghayara ta7t el esm */
+.card label { font-size: 0.85rem; font-weight: 600; color: var(--muted); margin-top: 4px; } /* kalam Username w Password fo2 el inputs */
+.card button.primary { margin-top: 12px; } /* masafa fo2 zorar el login */
+.divider { display: flex; align-items: center; gap: 10px; color: var(--muted); font-size: 0.8rem; margin: 6px 0; } /* el khat el fasel */
+.divider::before, .divider::after { content: ""; flex: 1; height: 1px; background: var(--border); } /* khat 3ala kol na7ya men kelmet "or" */
 
 /* ===== el header ===== */
-.topbar { display: flex; align-items: center; gap: 6px; padding: 6px 8px; background: var(--panel); border-bottom: 1px solid var(--border); } /* el header kolo f saf wa7ed */
-.title { flex: 1; display: flex; flex-direction: column; min-width: 0; } /* el 3enwan yakhod el makan el fadel */
-.title strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } /* law el esm tawel y7ot ... */
-#mode-select { padding: 4px; font-size: 0.8rem; } /* el toggle bta3 el protocol soghayar */
-#status.online { color: #2ea043; } /* online = akhdar */
-#status.offline { color: #e5484d; } /* offline = a7mar */
+.topbar { display: flex; align-items: center; gap: 6px; padding: 8px 10px; background: var(--panel); border-bottom: 1px solid var(--border); } /* el header kolo f saf wa7ed */
+.title { flex: 1; display: flex; flex-direction: column; min-width: 0; padding-left: 4px; } /* el 3enwan yakhod el makan el fadel */
+.title strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 1.05rem; } /* law el esm tawel y7ot ... */
+#status { font-size: 0.75rem; } /* el status soghayar ta7t el esm */
+#status::before { content: "\25CF "; } /* no2ta soghayara 2abl el status */
+#mode-select { padding: 6px 8px; font-size: 0.8rem; border-radius: 999px; } /* el toggle bta3 el protocol medawar */
+#status.online { color: var(--green); } /* online = akhdar */
+#status.connecting { color: #f59e0b; } /* connecting = bortoo2any */
+#status.offline { color: var(--red); } /* offline = a7mar */
 
 /* ===== el layout (sidebar + chat) ===== */
 .layout { flex: 1; display: flex; min-height: 0; } /* el layout yakhod ba2y el shasha */
-#sidebar { width: 100%; overflow-y: auto; background: var(--panel); } /* 3al mobile el sidebar yakhod el 3ard kolo */
-#chat-area { display: none; flex: 1; flex-direction: column; min-width: 0; min-height: 0; } /* el chat mstakhaby 3al mobile l7ad ma nefta7 chat */
+#sidebar { width: 100%; overflow-y: auto; background: var(--panel); padding-top: 8px; } /* 3al mobile el sidebar yakhod el 3ard kolo */
+#chat-area { display: none; flex: 1; flex-direction: column; min-width: 0; min-height: 0; background: var(--chat-bg); } /* el chat mstakhaby 3al mobile l7ad ma nefta7 chat */
 #back-btn { display: none; } /* zorar el back mstakhaby fel awel */
 body.chat-open #sidebar { display: none; } /* lama chat yeb2a maftoo7 3al mobile nkhaby el sidebar */
 body.chat-open #chat-area { display: flex; } /* w nwarry el chat */
 body.chat-open #back-btn { display: inline-block; } /* w nwarry zorar el back */
 @media (min-width: 760px) { /* 3al shashat el kebeera (laptop) */
-  #sidebar { width: 280px; display: block !important; border-right: 1px solid var(--border); } /* el sidebar dayman zaher 3al shemal */
+  #sidebar { width: 300px; display: block !important; border-right: 1px solid var(--border); } /* el sidebar dayman zaher 3al shemal */
   #chat-area { display: flex; } /* el chat dayman zaher */
   #back-btn { display: none !important; } /* mesh me7tageen back */
 } /* nehayet el media query */
 
 /* ===== lists el users w el groups ===== */
-#sidebar h2 { font-size: 0.8rem; text-transform: uppercase; color: var(--muted); margin: 16px 12px 4px; display: flex; justify-content: space-between; } /* 3anaween el lists */
-.list { list-style: none; margin: 0; padding: 0; } /* nsheel el bullets */
-.list li { padding: 12px; border-bottom: 1px solid var(--border); cursor: pointer; display: flex; gap: 8px; align-items: center; } /* kol user/group f saf */
-.list li.active { background: var(--mine); } /* el chat el maftoo7 metlawen */
-.dot { width: 9px; height: 9px; border-radius: 50%; background: #9aa4b1; } /* el no2ta el ramady = offline */
-.dot.on { background: #2ea043; } /* el no2ta el akhdar = online */
-.badge { margin-left: auto; background: var(--primary); color: #fff; border-radius: 999px; padding: 0 7px; font-size: 0.75rem; } /* 3adad el messages el gedeeda */
-.group-form { display: flex; flex-direction: column; gap: 6px; padding: 8px 12px; } /* form el group el gedeed */
+#sidebar h2 { font-size: 0.75rem; letter-spacing: 0.06em; text-transform: uppercase; color: var(--muted); margin: 18px 16px 6px; display: flex; justify-content: space-between; align-items: center; } /* 3anaween el lists */
+.list { list-style: none; margin: 0; padding: 0 8px; } /* nsheel el bullets */
+.list li { padding: 10px; border-radius: 12px; cursor: pointer; display: flex; gap: 12px; align-items: center; transition: background 0.15s; } /* kol user/group f saf */
+.list li:hover { background: var(--hover); } /* lon lama el mouse ye3ady */
+.list li.active { background: rgba(79, 70, 229, 0.12); } /* el chat el maftoo7 metlawen b lon el app */
+.list .name { flex: 1; font-weight: 500; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } /* el esm yakhod el makan w law tawel y7ot ... */
+.avatar { position: relative; width: 38px; height: 38px; border-radius: 50%; background: linear-gradient(135deg, #818cf8, #4f46e5); color: #fff; display: grid; place-items: center; font-weight: 700; flex: none; } /* dayra feha awel 7arf men el esm */
+.avatar.group { background: linear-gradient(135deg, #22d3ee, #0891b2); border-radius: 12px; } /* el group morab3 w lono mokhtalef */
+.avatar.on::after { content: ""; position: absolute; right: -1px; bottom: -1px; width: 11px; height: 11px; border-radius: 50%; background: var(--green); border: 2px solid var(--panel); } /* no2ta khadra 3al avatar law el user online */
+.badge { background: var(--primary); color: #fff; border-radius: 999px; padding: 1px 8px; font-size: 0.75rem; font-weight: 600; } /* 3adad el messages el gedeeda */
+.group-form { display: flex; flex-direction: column; gap: 8px; margin: 0 16px 8px; padding: 12px; border: 1px solid var(--border); border-radius: 12px; } /* form el group el gedeed */
+.group-form label { display: flex; gap: 8px; align-items: center; font-size: 0.9rem; } /* kol member f saf m3 el checkbox */
 
 /* ===== el messages ===== */
-.messages { flex: 1; overflow-y: auto; list-style: none; margin: 0; padding: 10px; display: flex; flex-direction: column; gap: 6px; } /* el messages ta7t ba3d w te3mel scroll */
-.msg { max-width: 80%; align-self: flex-start; background: var(--theirs); padding: 6px 10px; border-radius: 12px; } /* message gayaly 3al shemal */
-.msg.mine { align-self: flex-end; background: var(--mine); } /* message ana ba3atha 3al yemeen */
+.messages { flex: 1; overflow-y: auto; list-style: none; margin: 0; padding: 16px 12px; display: flex; flex-direction: column; gap: 8px; } /* el messages ta7t ba3d w te3mel scroll */
+.msg { max-width: 78%; align-self: flex-start; background: var(--theirs); padding: 8px 12px; border-radius: 16px 16px 16px 4px; box-shadow: 0 1px 2px rgba(0, 0, 0, 0.06); } /* message gayaly 3al shemal (el rokn el soghayar te7t 3al shemal) */
+.msg.mine { align-self: flex-end; background: var(--mine); color: var(--mine-text); border-radius: 16px 16px 4px 16px; } /* message ana ba3atha 3al yemeen b lon el app */
+.msg.mine .time { color: rgba(255, 255, 255, 0.75); } /* el wa2t fel messages-y abyad shafaf */
 .msg.pending { opacity: 0.6; } /* message lessa btetba3at bahta */
-.sender { font-size: 0.75rem; font-weight: bold; color: var(--primary); } /* esm el sender fel groups */
-.text { white-space: pre-wrap; overflow-wrap: anywhere; unicode-bidi: plaintext; } /* pre-wrap y7afaz 3al lines w el spaces zay ma ketbo, w el 3araby yetla3 men el yemeen */
-.time { font-size: 0.7rem; color: var(--muted); text-align: right; } /* el wa2t ta7t el message */
+.sender { font-size: 0.75rem; font-weight: 700; color: var(--primary); margin-bottom: 2px; } /* esm el sender fel groups */
+.text { white-space: pre-wrap; overflow-wrap: anywhere; unicode-bidi: plaintext; line-height: 1.4; } /* pre-wrap y7afaz 3al lines w el spaces zay ma ketbo, w el 3araby yetla3 men el yemeen */
+.time { font-size: 0.7rem; color: var(--muted); text-align: right; margin-top: 2px; } /* el wa2t ta7t el message */
 
 /* ===== makan el kteba ===== */
-.send-form { display: flex; gap: 6px; padding: 8px; background: var(--panel); border-top: 1px solid var(--border); } /* el input w zorar el send f saf wa7ed */
-.send-form textarea { flex: 1; resize: none; max-height: 120px; } /* el textarea takhod el makan kolo */
+.send-form { display: flex; gap: 8px; padding: 10px; background: var(--panel); border-top: 1px solid var(--border); align-items: flex-end; } /* el input w zorar el send f saf wa7ed */
+.send-form textarea { flex: 1; resize: none; max-height: 120px; border-radius: 20px; padding: 10px 16px; } /* el textarea medawara w takhod el makan kolo */
+.send-form button { border-radius: 20px; padding: 10px 18px; } /* zorar el send medawar */
