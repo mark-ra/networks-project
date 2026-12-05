@@ -1,0 +1,67 @@
+<!DOCTYPE html> <!-- hena bn2ool lel browser en da HTML5 -->
+<html lang="en"> <!-- bedayet el page w el lougha english -->
+<head> <!-- hena el settings bta3et el page elly mesh bayna -->
+  <meta charset="UTF-8"> <!-- UTF-8 3ashan el 3araby w kol el special characters yetla3o sa7 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1, interactive-widget=resizes-content"> <!-- 3ashan el page te3mel fit 3al mobile w el keyboard ye3mel resize lel page -->
+  <title>CSEN503 Chat</title> <!-- esm el page elly byetla3 fel tab -->
+  <link rel="stylesheet" href="style.css"> <!-- hena bnerbot file el CSS bta3na -->
+</head> <!-- nehayet el head -->
+<body> <!-- bedayet el 7agat elly bayna 3al shasha -->
+
+  <!-- ===== shashet el login w el register ===== -->
+  <section id="auth-screen" class="screen"> <!-- el shasha elly feha login/register -->
+    <form id="auth-form" class="card"> <!-- el form bta3 el login -->
+      <h1>CSEN503 Chat</h1> <!-- 3enwan el app -->
+      <input id="username" placeholder="Username" autocomplete="username" autocapitalize="none" required> <!-- hena el user byekteb esmo -->
+      <input id="password" type="password" placeholder="Password" autocomplete="current-password" required> <!-- hena el user byekteb el password -->
+      <button type="submit" id="login-btn" class="primary">Login</button> <!-- zorar el login (by3mel submit lel form) -->
+      <button type="button" id="register-btn">Register</button> <!-- zorar el register (type=button 3ashan mayb3atsh el form lewa7do) -->
+      <p id="auth-error" class="error"></p> <!-- hena bnektb el error law fe moshkela -->
+    </form> <!-- nehayet el form -->
+  </section> <!-- nehayet shashet el login -->
+
+  <!-- ===== shashet el chat ===== -->
+  <section id="chat-screen" class="screen hidden"> <!-- shashet el chat, mstakhbeya fel awel (hidden) -->
+    <header class="topbar"> <!-- el shareet elly fo2 -->
+      <button id="back-btn" class="icon">&#8592;</button> <!-- zorar back yerga3 lel lists (3al mobile bas) -->
+      <div class="title"> <!-- makan esm el chat elly fat7o -->
+        <strong id="chat-title">Chats</strong> <!-- esm el chat el 7aly -->
+        <small id="status">offline</small> <!-- hena bnwarry 7alet el connection -->
+      </div> <!-- nehayet makan el 3enwan -->
+      <select id="mode-select"> <!-- el toggle elly byghayar ben WebSocket w HTTP -->
+        <option value="ws">WebSocket</option> <!-- ekhtyar WebSocket mode -->
+        <option value="http">HTTP Polling</option> <!-- ekhtyar HTTP polling mode -->
+      </select> <!-- nehayet el toggle -->
+      <button id="dark-btn" class="icon" title="Dark mode">&#9790;</button> <!-- zorar el dark mode -->
+      <button id="logout-btn" class="icon" title="Logout">&#x23FB;</button> <!-- zorar el logout -->
+    </header> <!-- nehayet el shareet elly fo2 -->
+
+    <div class="layout"> <!-- el goz2 elly ta7t el header (lists + chat) -->
+      <aside id="sidebar"> <!-- el sidebar elly feh lists el users w el groups -->
+        <p class="muted">Logged in as <b id="me"></b> · <span id="online-count">0</span> online</p> <!-- esmy w 3adad el online -->
+        <h2>Direct Chats</h2> <!-- 3enwan lestet el 1-on-1 -->
+        <ul id="users-list" class="list"></ul> <!-- hena bn7ot el users -->
+        <h2>Group Chats <button id="new-group-btn" class="small">+ New</button></h2> <!-- 3enwan el groups w zorar group gedeed -->
+        <form id="group-form" class="group-form hidden"> <!-- form 3amal group gedeed (mstakhbeya fel awel) -->
+          <input id="group-name" placeholder="Group name" required> <!-- esm el group el gedeed -->
+          <div id="group-members"></div> <!-- hena checkboxes lel a3da2 -->
+          <button type="submit" class="primary small">Create</button> <!-- zorar 3amal el group -->
+        </form> <!-- nehayet form el group -->
+        <ul id="groups-list" class="list"></ul> <!-- hena bn7ot el groups -->
+      </aside> <!-- nehayet el sidebar -->
+
+      <main id="chat-area"> <!-- makan el chat nafso -->
+        <p id="empty-hint" class="muted center">Choose a user or a group</p> <!-- kalam byetla3 law mafeesh chat maftoo7 -->
+        <ul id="messages" class="messages"></ul> <!-- hena el messages bta3et el chat el maftoo7 -->
+        <p id="send-note" class="note"></p> <!-- hena bnektb tanbeeh law el message matba3atetsh -->
+        <form id="send-form" class="send-form hidden"> <!-- el form elly bnekteb feh el message -->
+          <textarea id="message-input" rows="1" placeholder="Type a message"></textarea> <!-- textarea 3ashan nekteb aktar men line -->
+          <button type="submit" class="primary">Send</button> <!-- zorar el send -->
+        </form> <!-- nehayet form el send -->
+      </main> <!-- nehayet makan el chat -->
+    </div> <!-- nehayet el layout -->
+  </section> <!-- nehayet shashet el chat -->
+
+  <script src="app.js"></script> <!-- hena bnerbot el JavaScript bta3na (fel akher 3ashan el HTML ykon et3amal) -->
+</body> <!-- nehayet el body -->
+</html> <!-- nehayet el page -->
